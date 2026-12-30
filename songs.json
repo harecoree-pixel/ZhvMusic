@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "title": "magale",
+    "artist": "sai abhiyankar",
+    "link": "https://youtu.be/fLnMzPk_p_M?si=r8QmtvrU2Cn2Pbxl"
+  },
+  {
+    "title": "My own song",
+    "artist": "Me",
+    "file": "mysong.mp3"
+  }
+]

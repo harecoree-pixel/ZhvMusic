@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zhvmusic</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#dfe6ff;--fg:#141233;--glass:rgba(255,255,255,.45);--edge:rgba(255,255,255,.8);--hot:#c01f63;--on:#fff;--a:#ff8fc4;--b:#6fb6ff;--c:#b69cff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f0c29;--fg:#f4f2ff;--glass:rgba(255,255,255,.09);--edge:rgba(255,255,255,.22);--hot:#ff7fb0;--on:#1a0b1e;--a:#b0246b;--b:#1d5fb8;--c:#5b34b5}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:16px 'Bricolage Grotesque',system-ui,sans-serif;padding:24px 16px 210px}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 25% 25%,var(--a),transparent 35%),radial-gradient(circle at 80% 40%,var(--b),transparent 38%),radial-gradient(circle at 40% 80%,var(--c),transparent 40%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-6%) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+main{max-width:640px;margin:auto}
+h1{font-size:clamp(3rem,15vw,6rem);margin:0 0 20px;letter-spacing:-.04em;line-height:1}
+input[type=search],.song,footer>div{background:linear-gradient(135deg,var(--glass),transparent 140%),var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 1px var(--edge),0 8px 32px rgba(20,10,70,.18);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+input[type=search]{width:100%;padding:14px 20px;border-radius:99px;color:var(--fg);font:inherit;margin-bottom:16px}
+input::placeholder{color:var(--fg);opacity:.65}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.song{display:block;width:100%;text-align:left;padding:16px 20px;border-radius:22px;margin-bottom:10px;overflow-wrap:anywhere;transition:transform .2s}
+.song:active{transform:scale(.97)}
+.song.on{color:var(--hot);font-weight:800;border-color:var(--hot)}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+footer>div{max-width:640px;margin:auto;padding:16px;border-radius:32px}
+#now{font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type=range]{width:100%;accent-color:var(--hot);margin:12px 0}
+.ctl{display:flex;justify-content:space-between;align-items:center}
+.ctl button{padding:10px 6px;border-radius:99px;font-size:.9rem}
+.ctl #play{background:var(--hot);color:var(--on);padding:14px 28px;font-weight:800;box-shadow:inset 0 2px 3px rgba(255,255,255,.5),0 6px 20px rgba(192,31,99,.4)}
+.on-toggle{color:var(--hot);font-weight:800}
+#video{aspect-ratio:16/9;min-height:200px;margin-bottom:16px;border-radius:24px;overflow:hidden}
+#video[hidden]{display:none}
+#video iframe{width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>zhvmusic</h1>
+  <input type="search" id="q" placeholder="Search songs" aria-label="Search songs">
+  <div id="video" hidden><div id="yt"></div></div>
+  <div id="list">Loading songs…</div>
+</main>
+<footer><div>
+  <div id="now">Pick a song to start</div>
+  <input type="range" id="seek" value="0" max="100" step="0.1" aria-label="Song position">
+  <div class="ctl">
+    <button id="shuffle">Shuffle</button>
+    <button id="prev">Previous</button>
+    <button id="play">Play</button>
+    <button id="next">Next</button>
+    <button id="loop">Repeat</button>
+  </div>
+</div></footer>
+<audio id="a"></audio>
+<script>
+// Your repository. Put audio files in its "songs" folder.
+const REPO = 'harecoree-pixel/ZhvMusic';
+const $ = id => document.getElementById(id);
+const a = $('a');
+let songs = [], cur = -1, shuffle = false, repeat = false;
+let yt, ready = false, pending = null;
+const isYT = () => cur >= 0 && !!songs[cur].id;
+
+window.onYouTubeIframeAPIReady = () => {
+  yt = new YT.Player('yt', {
+    playerVars: {controls:0, playsinline:1, rel:0},
+    events: {
+      onReady: () => { ready = true; if(pending) yt.loadVideoById(pending); },
+      onStateChange: e => {
+        if(!isYT()) return;
+        if(e.data===1) $('play').textContent = 'Pause';
+        if(e.data===2) $('play').textContent = 'Play';
+        if(e.data===0) repeat ? yt.playVideo() : step(1);
+      },
+      onError: () => { if(isYT()) $('now').textContent = 'This video cannot play here. Try another.'; }
+    }
+  });
+};
+setInterval(() => {
+  if(isYT() && ready && yt.getDuration()) $('seek').value = yt.getCurrentTime()/yt.getDuration()*100;
+}, 500);
+
+function draw(){
+  const q = $('q').value.toLowerCase();
+  $('list').textContent = '';
+  songs.forEach((s,i) => {
+    if(!s.title.toLowerCase().includes(q)) return;
+    const b = document.createElement('button');
+    b.className = 'song' + (i===cur ? ' on' : '');
+    b.textContent = s.title;
+    b.onclick = () => start(i);
+    $('list').append(b);
+  });
+  if(!$('list').children.length) $('list').textContent = songs.length ? 'No song matches that search.' : 'No songs yet. Upload audio files to the songs folder.';
+}
+function start(i){
+  cur = i;
+  const s = songs[i];
+  $('video').hidden = !s.id;
+  $('seek').value = 0;
+  if(s.id){
+    a.pause();
+    pending = s.id;
+    if(ready) yt.loadVideoById(s.id);
+    scrollTo(0, 0);
+  } else {
+    pending = null;
+    if(ready) yt.stopVideo();
+    a.src = s.url;
+    a.play().catch(() => {});
+  }
+  $('now').textContent = songs[i].title;
+  draw();
+}
+function step(d){
+  if(!songs.length) return;
+  if(shuffle && songs.length > 1){
+    let n; do n = Math.floor(Math.random()*songs.length); while(n===cur);
+    return start(n);
+  }
+  start(cur < 0 ? 0 : (cur+d+songs.length) % songs.length);
+}
+$('play').onclick = () => {
+  if(cur < 0) return step(1);
+  if(isYT()){ if(ready) yt.getPlayerState()===1 ? yt.pauseVideo() : yt.playVideo(); }
+  else a.paused ? a.play() : a.pause();
+};
+$('next').onclick = () => step(1);
+$('prev').onclick = () => step(-1);
+$('shuffle').onclick = e => { shuffle = !shuffle; e.target.classList.toggle('on-toggle'); };
+$('loop').onclick = e => { repeat = !repeat; a.loop = repeat; e.target.classList.toggle('on-toggle'); };
+$('q').oninput = draw;
+$('seek').oninput = e => {
+  const p = e.target.value/100;
+  if(isYT()){ if(ready) yt.seekTo(p*yt.getDuration(), true); }
+  else if(a.duration) a.currentTime = p*a.duration;
+};
+a.ontimeupdate = () => { $('seek').value = a.duration ? a.currentTime/a.duration*100 : 0; };
+a.onplay = () => $('play').textContent = 'Pause';
+a.onpause = () => $('play').textContent = 'Play';
+a.onended = () => step(1);
+a.onerror = () => $('now').textContent = 'This song could not be played. Try another.';
+
+// YouTube songs: one per line in songs/youtube.txt as  link | title
+const files = fetch(`https://api.github.com/repos/${REPO}/contents/songs`)
+  .then(r => { if(r.status===404) return []; if(!r.ok) throw 0; return r.json(); })
+  .then(list => list.filter(f => /\.(mp3|m4a|ogg|wav)$/i.test(f.name)).map(f => ({
+    title: f.name.replace(/\.[^.]+$/,'').replace(/_/g,' '),
+    url: 'songs/' + encodeURIComponent(f.name)
+  })));
+const links = fetch('songs/youtube.txt', {cache:'no-cache'})
+  .then(r => r.ok ? r.text() : '')
+  .then(text => text.split('\n').flatMap(line => {
+    const [link, ...name] = line.split('|');
+    const m = link.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
+    return m ? [{id:m[1], title:name.join('|').trim() || 'YouTube song'}] : [];
+  }));
+
+Promise.allSettled([files, links]).then(results => {
+  songs = results.flatMap(r => r.value || []);
+  draw();
+  if(!songs.length && results.some(r => r.status==='rejected'))
+    $('list').textContent = 'The song list did not load. Wait a few minutes, then refresh.';
+});
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

@@ -4,162 +4,105 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>zhvmusic</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#f4fbff;--dim:#b9cbe0;--bg:#0b1640;--aqua:#6ff0e0;--pink:#ff7ac3;--amber:#ffc46b}
-*{box-sizing:border-box;margin:0}
-body{font-family:Sora,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;padding:20px}
-.blob{position:fixed;width:55vmax;height:55vmax;border-radius:50%;filter:blur(60px);opacity:.6;z-index:-1;animation:drift 22s ease-in-out infinite alternate}
-.blob:nth-child(1){background:var(--pink);top:-20vmax;left:-10vmax}
-.blob:nth-child(2){background:#2f7bff;bottom:-20vmax;right:-10vmax;animation-delay:-8s}
-.blob:nth-child(3){background:var(--amber);top:35%;left:40%;width:28vmax;height:28vmax;animation-delay:-15s}
-@keyframes drift{to{transform:translate(8vw,6vh) scale(1.15)}}
-@media(prefers-reduced-motion:reduce){.blob{animation:none}}
-.glass{background:linear-gradient(135deg,#ffffff2e,#ffffff0a 45%,#ffffff17);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff38;box-shadow:inset 1px 1px 1px #ffffff80,inset -1px -1px 2px #ffffff30,0 20px 50px #0005;border-radius:28px}
-main{height:calc(100vh - 40px);display:grid;gap:14px;grid-template:"side body video" minmax(0,1fr) "bar bar bar" auto/200px minmax(0,1fr) 320px}
-aside{padding:18px;min-height:0;grid-area:side;display:flex;flex-direction:column;gap:10px}
-aside h1{font-size:1.3rem;margin-bottom:14px}
-aside #keyBtn{margin-top:auto}
-.body{grid-area:body;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
-.video{grid-area:video;display:flex;flex-direction:column;justify-content:center}
-.video .screen{width:100%}
-footer input[type=range]{display:block;width:100%;margin:0}
-footer .controls{margin:0 0 8px}
-footer{grid-area:bar;display:grid;grid-template-columns:1fr 2fr 1fr;gap:18px;align-items:center;padding:14px 22px}
-footer #now{margin:0 0 2px;font-size:.95rem}
-footer .info{min-width:0;overflow:hidden;white-space:nowrap}
-footer .vol{display:flex;gap:8px;align-items:center}
-form{display:flex;gap:8px}
-form[hidden]{display:none}
-input[type=text]{flex:none;min-width:0;background:#0003;border:1px solid #fff3;border-radius:99px;padding:11px 18px;color:var(--ink);font:inherit}
-button{font:inherit;color:var(--ink);cursor:pointer;background:#ffffff1f;border:1px solid #ffffff40;border-radius:99px;padding:10px 16px;box-shadow:inset 0 1px 1px #fff7}
-button:hover{background:#ffffff38}button:active{transform:scale(.95)}
-:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
-section{padding:18px}
-.screen{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0006}
-.screen iframe{width:100%;height:100%;border:0}
-#now{font-size:1.1rem;font-weight:600;margin:16px 0 2px}
-#by,.msg{color:var(--dim);font-size:.85rem}
-input[type=range]{width:100%;accent-color:var(--aqua)}
-.controls{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:8px}
-#play{background:var(--aqua);color:var(--bg);font-weight:700;min-width:96px}
-nav{display:flex;flex-direction:column;gap:8px}
-nav button[aria-pressed=true]{background:#fff;color:var(--bg)}
-ul{list-style:none;padding:0}
-li{display:flex;gap:10px;align-items:center;padding:8px;border-radius:16px}
-li:hover,li.on{background:#ffffff1c}
-li img{width:52px;height:52px;object-fit:cover;border-radius:12px}
-li .t{flex:1;min-width:0;cursor:pointer;background:none;border:0;box-shadow:none;text-align:left;padding:4px;border-radius:8px}
-li .t b,li .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}
-li .t span{color:var(--dim);font-weight:400;font-size:.75rem}
-@media(max-width:860px){
-main{height:auto;grid-template:"side" "video" "body" "bar"/minmax(0,1fr)}
-nav{flex-direction:row}
-footer{grid-template-columns:minmax(0,1fr);position:sticky;bottom:8px;background-color:#0b1640cc}
-}
-
-:root{color-scheme:light;--ink:#102a33;--dim:#48646e;--bg:#e6f4f1;--aqua:#0b7a75}
-.blob{opacity:.45}.blob:nth-of-type(1){background:#8fd8ff}.blob:nth-of-type(2){background:#7fe3c4}.blob:nth-of-type(3){background:#ffe08a}
-.glass{background:linear-gradient(135deg,#fffc,#fff6 50%,#fff9);border-color:#fff;box-shadow:inset 0 0 0 1px #fff9,0 16px 40px #14505022}
-input[type=text]{background:#fff9;border-color:#0b7a7540}
-button{background:#fff9;border-color:#0b7a7533}button:hover{background:#fff}
-#play,nav button[aria-pressed=true]{background:var(--aqua);color:#fff}
-.screen{background:#102a3318}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;background:#fff8}
-#list li:hover,#list li.on{background:#fff}
-#list li.on{outline:2px solid var(--aqua)}
-#list img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:1}
-#list li .t{min-width:0}
-#list li:not(:has(img))::before{content:"♪";grid-column:1/-1;aspect-ratio:1;display:grid;place-items:center;font-size:3rem;color:var(--aqua);background:#0b7a7518;border-radius:12px}
-@media(max-width:860px){footer{background-color:#e6f4f1ee}}
+:root{color-scheme:light dark;--bg:#eef0ff;--fg:#17143a;--soft:#dde0fb;--hot:#e0245e;--mute:#59568a}
+@media(prefers-color-scheme:dark){:root{--bg:#17143a;--fg:#f1efff;--soft:#28235c;--hot:#ff5c8a;--mute:#aaa6dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px 'Bricolage Grotesque',system-ui,sans-serif;padding:24px 16px 190px}
+main{max-width:640px;margin:auto}
+h1{font-size:clamp(3rem,15vw,6rem);margin:0 0 16px;letter-spacing:-.04em;line-height:1}
+input[type=search]{width:100%;padding:12px 16px;border:0;border-radius:99px;background:var(--soft);color:var(--fg);font:inherit;margin-bottom:12px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.song{display:block;width:100%;text-align:left;padding:16px 12px;border-bottom:1px solid var(--soft);overflow-wrap:anywhere}
+.song:hover{background:var(--soft)}
+.song.on{color:var(--hot);font-weight:800}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--soft);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+footer div{max-width:640px;margin:auto}
+#now{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type=range]{width:100%;accent-color:var(--hot)}
+.ctl{display:flex;justify-content:space-between;align-items:center}
+#play{background:var(--hot);color:var(--bg);border-radius:99px;padding:12px 32px;font-weight:800}
+.on-toggle{color:var(--hot);font-weight:800}
 </style>
 </head>
 <body>
-<div class="blob"></div><div class="blob"></div><div class="blob"></div>
 <main>
-<aside class="glass">
   <h1>zhvmusic</h1>
-  <nav><button id="tabR" aria-pressed="true">All songs</button><button id="tabL" aria-pressed="false">Liked songs</button></nav>
-</aside>
-<section class="glass body">
-  <input type="text" id="q" placeholder="Search these songs" aria-label="Search these songs">
-  <p class="msg" id="msg">Loading songs…</p>
-  <ul id="list"></ul>
-</section>
-<section class="glass video"><div class="screen"><div id="yt"></div></div></section>
-<footer class="glass">
-  <div class="info"><p id="now">Nothing playing</p><p id="by">Pick a song to start</p></div>
-  <div>
-    <div class="controls"><button id="prev">Previous</button><button id="play">Play</button><button id="next">Next</button></div>
-    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
-  </div>
-  <div class="vol"><label for="vol" class="msg">Volume</label><input type="range" id="vol" value="80"></div>
-</footer>
+  <input type="search" id="q" placeholder="Search songs" aria-label="Search songs">
+  <div id="list">Loading songs…</div>
 </main>
+<footer><div>
+  <div id="now">Pick a song to start</div>
+  <input type="range" id="seek" value="0" max="100" step="0.1" aria-label="Song position">
+  <div class="ctl">
+    <button id="shuffle">Shuffle</button>
+    <button id="prev">Previous</button>
+    <button id="play">Play</button>
+    <button id="next">Next</button>
+    <button id="loop">Repeat</button>
+  </div>
+</div></footer>
+<audio id="a"></audio>
 <script>
-const $=id=>document.getElementById(id);
-let liked=[];try{liked=JSON.parse(localStorage.getItem('likedIds'))||[]}catch{}
-let songs=[],view='all',queue=[],i=-1,yt,ready=false,pending;
-const audio=new Audio(),cur=()=>queue[i];
-const ytId=u=>(u||'').match(/(?:[?&]v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1];
+// Your repository. Put audio files in its "songs" folder.
+const REPO = 'harecoree-pixel/ZhvMusic';
+const $ = id => document.getElementById(id);
+const a = $('a');
+let songs = [], cur = -1, shuffle = false;
 
-window.onYouTubeIframeAPIReady=()=>{
-  yt=new YT.Player('yt',{playerVars:{playsinline:1,rel:0},events:{
-    onReady:()=>{ready=true;yt.setVolume($('vol').value);if(pending&&pending===cur())start(pending)},
-    onStateChange:e=>{if(cur()?.file)return;$('play').textContent=e.data===1?'Pause':'Play';if(e.data===0)step(1)},
-    onError:()=>{if(cur()?.file)return;$('msg').textContent='That song cannot be played here. Skipping.';step(1)}
-  }});
-};
-audio.onplay=()=>$('play').textContent='Pause';
-audio.onpause=()=>$('play').textContent='Play';
-audio.onended=()=>step(1);
-audio.onerror=()=>{if(cur()?.file)$('msg').textContent='Could not load that file. Check its name in songs.json.'};
-
-function start(s){
-  audio.pause();if(ready)yt.stopVideo();
-  $('now').textContent=s.title;$('by').textContent=s.artist||'';
-  if(s.file){audio.src=s.file;audio.volume=$('vol').value/100;audio.play().catch(()=>{})}
-  else if(ready)yt.loadVideoById(ytId(s.link));
-  else pending=s;
-  render();
+function draw(){
+  const q = $('q').value.toLowerCase();
+  $('list').textContent = '';
+  songs.forEach((s,i) => {
+    if(!s.title.toLowerCase().includes(q)) return;
+    const b = document.createElement('button');
+    b.className = 'song' + (i===cur ? ' on' : '');
+    b.textContent = s.title;
+    b.onclick = () => start(i);
+    $('list').append(b);
+  });
+  if(!$('list').children.length) $('list').textContent = songs.length ? 'No song matches that search.' : 'No songs yet. Upload audio files to the songs folder.';
 }
-function step(n){if(i+n>=0&&i+n<queue.length){i+=n;start(cur())}}
-function render(){
-  const q=$('q').value.trim().toLowerCase();
-  const shown=songs.filter(s=>(view==='all'||liked.includes(s.id))&&(s.title+' '+(s.artist||'')).toLowerCase().includes(q));
-  $('msg').textContent=shown.length?'':!songs.length?'No songs added yet.':view==='liked'&&!q?'Tap ♡ on a song to keep it here.':'No matching songs.';
-  $('list').replaceChildren(...shown.map((s,n)=>{
-    const li=document.createElement('li');if(cur()?.id===s.id)li.className='on';
-    const t=document.createElement('button');t.className='t';
-    const b=document.createElement('b'),a=document.createElement('span');
-    b.textContent=s.title;a.textContent=s.artist||'';t.append(b,a);
-    t.onclick=()=>{queue=shown;i=n;start(s)};
-    const h=document.createElement('button'),is=liked.includes(s.id);
-    h.textContent=is?'♥':'♡';h.setAttribute('aria-label',is?'Unlike':'Like');
-    h.onclick=()=>{liked=is?liked.filter(x=>x!==s.id):[...liked,s.id];try{localStorage.setItem('likedIds',JSON.stringify(liked))}catch{}render()};
-    if(!s.file){const img=new Image();img.src=`https://i.ytimg.com/vi/${ytId(s.link)}/mqdefault.jpg`;img.alt='';li.append(img)}
-    li.append(t,h);return li;
-  }));
+function start(i){
+  cur = i;
+  a.src = songs[i].url;
+  a.play().catch(() => {});
+  $('now').textContent = songs[i].title;
+  draw();
 }
-function tab(v){view=v;$('tabR').setAttribute('aria-pressed',v==='all');$('tabL').setAttribute('aria-pressed',v==='liked');render()}
-$('q').oninput=render;
-$('tabR').onclick=()=>tab('all');$('tabL').onclick=()=>tab('liked');
-$('play').onclick=()=>{
-  const s=cur();if(!s)return;
-  if(s.file)audio.paused?audio.play():audio.pause();
-  else if(ready)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo();
-};
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('vol').oninput=e=>{audio.volume=e.target.value/100;if(ready)yt.setVolume(e.target.value)};
-const length=()=>cur()?.file?audio.duration:ready&&yt.getDuration?.();
-$('seek').onchange=e=>{const d=length();if(!d)return;const t=e.target.value/1000*d;cur().file?audio.currentTime=t:yt.seekTo(t,true)};
-setInterval(()=>{const d=length();if(d&&document.activeElement!==$('seek'))$('seek').value=(cur().file?audio.currentTime:yt.getCurrentTime())/d*1000},500);
+function step(d){
+  if(!songs.length) return;
+  if(shuffle && songs.length > 1){
+    let n; do n = Math.floor(Math.random()*songs.length); while(n===cur);
+    return start(n);
+  }
+  start(cur < 0 ? 0 : (cur+d+songs.length) % songs.length);
+}
+$('play').onclick = () => cur < 0 ? step(1) : a.paused ? a.play() : a.pause();
+$('next').onclick = () => step(1);
+$('prev').onclick = () => step(-1);
+$('shuffle').onclick = e => { shuffle = !shuffle; e.target.classList.toggle('on-toggle'); };
+$('loop').onclick = e => { a.loop = !a.loop; e.target.classList.toggle('on-toggle'); };
+$('q').oninput = draw;
+$('seek').oninput = e => { if(a.duration) a.currentTime = e.target.value/100*a.duration; };
+a.ontimeupdate = () => { $('seek').value = a.duration ? a.currentTime/a.duration*100 : 0; };
+a.onplay = () => $('play').textContent = 'Pause';
+a.onpause = () => $('play').textContent = 'Play';
+a.onended = () => step(1);
+a.onerror = () => $('now').textContent = 'This song could not be played. Try another.';
 
-fetch('songs.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
-  songs=list.filter(s=>s.title&&(s.file||ytId(s.link))).map(s=>({...s,id:s.file||ytId(s.link)}));render();
-}).catch(()=>$('msg').textContent='Could not read songs.json. Check that it is uploaded and has no typing mistakes.');
+fetch(`https://api.github.com/repos/${REPO}/contents/songs`)
+  .then(r => { if(r.status===404) return []; if(!r.ok) throw 0; return r.json(); })
+  .then(files => {
+    songs = files.filter(f => /\.(mp3|m4a|ogg|wav)$/i.test(f.name)).map(f => ({
+      title: f.name.replace(/\.[^.]+$/,'').replace(/_/g,' '),
+      url: 'songs/' + encodeURIComponent(f.name)
+    }));
+    draw();
+  })
+  .catch(() => $('list').textContent = 'The song list did not load. Wait a few minutes, then refresh.');
 </script>
-<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
